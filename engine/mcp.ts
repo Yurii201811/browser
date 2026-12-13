@@ -108,7 +108,7 @@ async function call(name: string, a: any): Promise<string | { text: string; imag
 const send = (o: unknown) => process.stdout.write(JSON.stringify(o) + "\n")
 const rpcError = (id: unknown, code: number, message: string) => send({ jsonrpc: "2.0", id, error: { code, message } })
 async function handle(m: any) {
-  if (!m || Array.isArray(m) || typeof m.method !== "string") return rpcError(null, -32600, "Invalid Request")
+  if (!m || typeof m !== "object" || Array.isArray(m) || m.jsonrpc !== "2.0" || typeof m.method !== "string") return rpcError(null, -32600, "Invalid Request")
   const { id, method, params } = m
   if (id === undefined) return // notification
   try {
