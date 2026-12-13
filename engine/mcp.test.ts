@@ -27,6 +27,9 @@ test.each([
   ["null", -32600],
   ['{"id":1,"method":"ping"}', -32600],
   ['{"jsonrpc":"1.0","id":1,"method":"ping"}', -32600],
+  ['{"jsonrpc":"2.0","id":true,"method":"ping"}', -32600],
+  ['{"jsonrpc":"2.0","id":null,"method":"ping"}', -32600],
+  ['{"jsonrpc":"2.0","id":{"n":1},"method":"ping"}', -32600],
 ] as const)("rejects %s and still answers the next request", async (line, code) => {
   const replies = await exchange(line, '{"jsonrpc":"2.0","method":"notifications/initialized"}', '{"jsonrpc":"2.0","id":9,"method":"ping"}')
   expect(replies).toHaveLength(2)

@@ -111,6 +111,7 @@ async function handle(m: any) {
   if (!m || typeof m !== "object" || Array.isArray(m) || m.jsonrpc !== "2.0" || typeof m.method !== "string") return rpcError(null, -32600, "Invalid Request")
   const { id, method, params } = m
   if (id === undefined) return // notification
+  if (typeof id !== "string" && typeof id !== "number") return rpcError(null, -32600, "Invalid Request") // MCP request ids are strings or numbers, never null
   try {
     if (method === "initialize") return send({ jsonrpc: "2.0", id, result: { protocolVersion: params?.protocolVersion ?? "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: "browser", version } } })
     if (method === "ping") return send({ jsonrpc: "2.0", id, result: {} })
